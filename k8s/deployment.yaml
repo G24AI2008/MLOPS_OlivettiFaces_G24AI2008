@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: olivetti-flask-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: olivetti-flask-app
+  template:
+    metadata:
+      labels:
+        app: olivetti-flask-app
+    spec:
+      containers:
+      - name: olivetti-flask-app
+        image: srisirishamallireddy227/olivetti-flask-app:v1
+        ports:
+        - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: olivetti-flask-service
+spec:
+  selector:
+    app: olivetti-flask-app
+  type: LoadBalancer
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 5000
